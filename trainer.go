@@ -5,6 +5,7 @@ package glyphocr
 import (
 	"fmt"
 	"math"
+	"slices"
 )
 
 const (
@@ -169,13 +170,7 @@ func pick(cond bool, ifTrue, ifFalse int) int {
 }
 
 func containsSegment(lines []Segment, seg Segment) bool {
-	for _, l := range lines {
-		if l == seg {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(lines, seg)
 }
 
 // isMatch reports whether every point of seg is on ink (fg) or on background. With strict, the 4 neighbours of

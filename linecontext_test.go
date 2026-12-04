@@ -13,7 +13,7 @@ import (
 func line(t *testing.T, entries string) []Char {
 	t.Helper()
 	var chars []Char
-	for _, e := range strings.Fields(entries) {
+	for e := range strings.FieldsSeq(entries) {
 		if e == "_" {
 			chars = append(chars, Char{Text: " ", Space: true})
 			continue
