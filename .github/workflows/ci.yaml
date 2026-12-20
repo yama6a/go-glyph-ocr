@@ -19,7 +19,7 @@ jobs:
     name: release label
     runs-on: ubuntu-26.04-arm
     steps:
-      - uses: yama6a/gha/.github/actions/release-label@v2
+      - uses: pontiki-ab/gha/.github/actions/release-label@v2
 
   version-check:
     name: version check
@@ -35,7 +35,7 @@ jobs:
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
 
   go:
-    uses: yama6a/gha/.github/workflows/go-ci.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/go-ci.yaml@v2
 
   # go-ci tests on arm64 only. The parity tests compare floats exactly, and the compiler
   # fuses x*y+z on arm64 and, with GOAMD64=v3, on amd64. GOAMD64=v1 never fuses.
@@ -90,4 +90,4 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: yama6a/gha/.github/actions/yaml-checks@v2
+      - uses: pontiki-ab/gha/.github/actions/yaml-checks@v2
